@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>♱ PILTAES BIO</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #020202;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(rgba(150,50,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150,50,255,.035) 1px, transparent 1px);
+
+    background-size: 45px 45px;
+
+    pointer-events: none;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.015) 0px,
+        rgba(255,255,255,.015) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+
+    pointer-events: none;
+    z-index: 50;
+}
+
+.glow {
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    background: #7b2cff;
+
+    filter: blur(180px);
+
+    opacity: .15;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    transition: .15s;
+}
+
+/* ================= NAVIGATION ================= */
+
+nav {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 20px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(0,0,0,.7);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+
+    z-index: 100;
+}
+
+.logo {
+    font-size: 20px;
+
+    font-weight: 800;
+
+    text-shadow:
+        0 0 10px #8b3dff,
+        0 0 30px #8b3dff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #888;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+
+    text-shadow:
+        0 0 15px #9b4dff;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 120px 20px 70px;
+}
+
+.hero-content {
+    max-width: 950px;
+}
+
+.status {
+    display: inline-block;
+
+    padding: 9px 17px;
+
+    border: 1px solid #333;
+
+    border-radius: 50px;
+
+    background: rgba(255,255,255,.035);
+
+    color: #999;
+
+    font-size: 10px;
+
+    margin-bottom: 25px;
+}
+
+.status span {
+    color: #00ff88;
+
+    text-shadow:
+        0 0 12px #00ff88;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 12vw, 140px);
+
+    line-height: .85;
+
+    letter-spacing: -6px;
+
+    text-shadow:
+        0 0 10px #8a2be2,
+        0 0 30px #8a2be2,
+        0 0 80px rgba(138,43,226,.6);
+
+    animation: glitch 4s infinite;
+}
+
+.hero h1 span {
+    color: #9b4dff;
+}
+
+.exe {
+    margin-top: 20px;
+
+    color: #777;
+
+    letter-spacing: 9px;
+
+    font-size: clamp(18px, 3vw, 32px);
+}
+
+.hero p {
+    max-width: 650px;
+
+    margin: 30px auto;
+
+    color: #999;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+.buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 15px 25px;
+
+    border-radius: 8px;
+
+    color: white;
+
+    text-decoration: none;
+
+    border: 1px solid #444;
+
+    background: rgba(255,255,255,.04);
+
+    font-size: 11px;
+
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+
+    border-color: #9b4dff;
+
+    box-shadow:
+        0 0 30px rgba(155,77,255,.35);
+}
+
+.btn.primary {
+    background: #7b2cff;
+
+    border-color: #7b2cff;
+
+    box-shadow:
+        0 0 30px rgba(123,44,255,.4);
+}
+
+.btn.primary:hover {
+    box-shadow:
+        0 0 50px rgba(123,44,255,.75);
+}
+
+/* ================= SECTIONS ================= */
+
+section {
+    padding: 110px 7%;
+}
+
+.section-title {
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+.section-title small {
+    color: #9b4dff;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+}
+
+.section-title h2 {
+    margin-top: 12px;
+
+    font-size: 38px;
+}
+
+/* ================= ABOUT ================= */
+
+.about {
+    max-width: 900px;
+
+    margin: auto;
+}
+
+.about-box {
+    padding: 45px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,.025);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 0 50px rgba(120,30,255,.04),
+        0 20px 80px rgba(0,0,0,.4);
+}
+
+.about-box > p {
+    color: #999;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 16px;
+
+    line-height: 2;
+}
+
+/* ================= TERMINAL ================= */
+
+.terminal {
+    margin-top: 45px;
+
+    background: #050505;
+
+    border: 1px solid #292929;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    text-align: left;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.7);
+}
+
+.terminal-top {
+    padding: 12px 15px;
+
+    background: #111;
+
+    border-bottom: 1px solid #222;
+}
+
+.dot {
+    display: inline-block;
+
+    width: 10px;
+    height: 10px;
+
+    background: #555;
+
+    border-radius: 50%;
+
+    margin-right: 5px;
+}
+
+.terminal-body {
+    padding: 25px;
+
+    font-family: monospace;
+
+    color: #aaa;
+
+    line-height: 2;
+}
+
+.green {
+    color: #00ff88;
+}
+
+.purple {
+    color: #a855f7;
+}
+
+.cursor {
+    display: inline-block;
+
+    width: 8px;
+    height: 18px;
+
+    background: #a855f7;
+
+    vertical-align: middle;
+
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+/* ================= CARDS ================= */
+
+.cards {
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 16px;
+}
+
+.card {
+    position: relative;
+
+    min-height: 220px;
+
+    padding: 30px 22px;
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,.025);
+
+    overflow: hidden;
+
+    transition: .35s;
+}
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 2px;
+
+    background: #9b4dff;
+
+    box-shadow:
+        0 0 20px #9b4dff;
+
+    transition: .5s;
+}
+
+.card:hover::before {
+    left: 0;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+
+    border-color: #6530a8;
+
+    background: rgba(100,40,180,.07);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.5);
+}
+
+.icon {
+    font-size: 36px;
+
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 15px;
+
+    margin-bottom: 14px;
+}
+
+.card p {
+    color: #777;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+/* ================= SERVER ================= */
+
+.server-box {
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 50px;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(120,40,255,.12),
+            transparent 65%
+        ),
+        rgba(255,255,255,.025);
+}
+
+.server-box h3 {
+    font-size: 25px;
+
+    margin-bottom: 20px;
+}
+
+.server-box p {
+    color: #888;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+/* ================= SOCIAL ================= */
+
+.socials {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.social {
+    padding: 15px 28px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    border: 1px solid #333;
+
+    border-radius: 8px;
+
+    transition: .3s;
+}
+
+.social:hover {
+    transform: scale(1.05);
+
+    border-color: #9b4dff;
+
+    box-shadow:
+        0 0 25px rgba(155,77,255,.35);
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    text-align: center;
+
+    padding: 50px 20px;
+
+    color: #555;
+
+    font-size: 10px;
+
+    border-top: 1px solid #151515;
+}
+
+footer span {
+    color: #9b4dff;
+}
+
+/* ================= GLITCH ================= */
+
+@keyframes glitch {
+
+    0%, 90%, 100% {
+        transform: none;
+    }
+
+    92% {
+        transform: skewX(5deg);
+    }
+
+    94% {
+        transform: skewX(-5deg);
+    }
+
+    96% {
+        transform: translateX(4px);
+    }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width: 850px) {
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+}
+
+@media(max-width: 550px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .about-box,
+    .server-box {
+        padding: 30px 20px;
+    }
+
+    section {
+        padding: 80px 5%;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav>
+
+    <div class="logo">
+        ♱ PILTAES BIO
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#about">ABOUT</a>
+
+        <a href="#skills">SKILLS</a>
+
+        <a href="#server">SERVER</a>
+
+        <a href="#contact">CONTACT</a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="status">
+
+            <span>●</span>
+
+            ONLINE / BUILDING
+
+        </div>
+
+
+        <h1>
+
+            ♱ PILTΛE<span>.</span>
+
+        </h1>
+
+
+        <div class="exe">
+
+            PILTΛE.EXE
+
+        </div>
+
+
+        <p>
+
+            Coder. Gamer. Minecraft server owner.
+
+            I build projects, create communities,
+
+            advertise servers, and turn ideas into reality.
+
+        </p>
+
+
+        <div class="buttons">
+
+
+            <a
+                class="btn primary"
+                href="https://discord.gg/kMdeahnGQ"
+                target="_blank"
+            >
+
+                JOIN MY DISCORD
+
+            </a>
+
+
+            <a
+                class="btn"
+                href="#about"
+            >
+
+                EXPLORE
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+    <div class="section-title">
+
+        <small>
+            01 / IDENTITY
+        </small>
+
+        <h2>
+            ABOUT ME
+        </h2>
+
+    </div>
+
+
+    <div class="about">
+
+        <div class="about-box">
+
+
+            <p>
+
+                I'm <strong>PILTΛE</strong>.
+
+                I code, game, run Minecraft servers,
+
+                build communities, and advertise projects.
+
+                I'm always working on something new.
+
+            </p>
+
+
+            <div class="terminal">
+
+
+                <div class="terminal-top">
+
+                    <span class="dot"></span>
+
+                    <span class="dot"></span>
+
+                    <span class="dot"></span>
+
+                </div>
+
+
+                <div class="terminal-body">
+
+
+                    <div>
+
+                        <span class="green">
+
+                            piltae@system
+
+                        </span>:~$ whoami
+
+                    </div>
+
+
+                    <div class="purple">
+
+                        PILTΛE
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="green">
+
+                            piltae@system
+
+                        </span>:~$ status
+
+                    </div>
+
+
+                    <div>
+
+                        CODING • GAMING • MINECRAFT • ADVERTISING
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="green">
+
+                            piltae@system
+
+                        </span>:~$
+
+                        <span class="cursor"></span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills">
+
+
+    <div class="section-title">
+
+        <small>
+            02 / SYSTEM
+        </small>
+
+        <h2>
+            WHAT I DO
+        </h2>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <div class="icon">
+                💻
+            </div>
+
+            <h3>
+                CODING
+            </h3>
+
+            <p>
+
+                Building websites, projects,
+
+                scripts and custom systems.
+
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">
+                🎮
+            </div>
+
+            <h3>
+                GAMING
+            </h3>
+
+            <p>
+
+                Minecraft and other games.
+
+                Always looking for the next challenge.
+
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">
+                🖥️
+            </div>
+
+            <h3>
+                MINECRAFT
+            </h3>
+
+            <p>
+
+                Running and developing my own
+
+                Minecraft server and community.
+
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">
+                📢
+            </div>
+
+            <h3>
+                ADVERTISING
+            </h3>
+
+            <p>
+
+                Growing communities and promoting
+
+                servers and projects.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVER ================= -->
+
+<section id="server">
+
+
+    <div class="section-title">
+
+        <small>
+            03 / PROJECT
+        </small>
+
+        <h2>
+            MY MINECRAFT SERVER
+        </h2>
+
+    </div>
+
+
+    <div class="server-box">
+
+
+        <h3>
+            ♱ PILTΛE SMP
+        </h3>
+
+
+        <p>
+
+            Welcome to my Minecraft community.
+
+            Join the Discord to meet the community,
+
+            get server updates, participate in events,
+
+            and see what I'm building next.
+
+        </p>
+
+
+        <a
+            class="btn primary"
+            href="https://discord.gg/kMdeahnGQ"
+            target="_blank"
+        >
+
+            JOIN THE COMMUNITY
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+
+    <div class="section-title">
+
+        <small>
+            04 / NETWORK
+        </small>
+
+        <h2>
+            FIND ME
+        </h2>
+
+    </div>
+
+
+    <div class="socials">
+
+
+        <a
+            class="social"
+            href="https://discord.gg/kMdeahnGQ"
+            target="_blank"
+        >
+
+            DISCORD
+
+        </a>
+
+
+        <a
+            class="social"
+            href="#"
+        >
+
+            YOUTUBE
+
+        </a>
+
+
+        <a
+            class="social"
+            href="#"
+        >
+
+            TIKTOK
+
+        </a>
+
+
+        <a
+            class="social"
+            href="#"
+        >
+
+            GITHUB
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    ♱ <span>PILTAES BIO</span> — 2026
+
+</footer>
+
+
+<script>
+
+/* MOUSE GLOW */
+
+document.addEventListener(
+    "mousemove",
+    function(event) {
+
+        const glow =
+            document.querySelector(".glow");
+
+        glow.style.left =
+            (event.clientX - 250) + "px";
+
+        glow.style.top =
+            (event.clientY - 250) + "px";
+
+    }
+);
+
+
+/* CONSOLE */
+
+console.log(
+    "%c♱ PILTAES BIO",
+    "color:#9b4dff;font-size:28px;font-weight:bold;"
+);
+
+console.log(
+    "%cWelcome to PILTΛE.exe",
+    "color:#aaa;font-size:14px;"
+);
+
+</script>
+
+</body>
+</html>
